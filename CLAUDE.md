@@ -99,7 +99,9 @@ Run the typecheck and the tests before declaring any task done.
 - `src/features/match/MatchSummary.tsx`: the end-of-match card (both scores, both word lists), used by Results and the tutorial results.
 - `src/features/profile/`: the on-device profile (`ProfileProvider`, `useProfile`) and `recordMatch`. `src/features/match/matchStore.ts` hands a finished match to Results.
 - `src/game/results.ts`: turns a finished round into what Results shows (plain logic, tested).
-- Screens in `src/app/`: `finding`, `reveal`, `round` (ranked, practice or tutorial match), `results`, `tutorial` (learning part, untimed), `tutorial-results`, `practice`. `index.tsx` is a temporary hub with dev controls until Home exists. Shared screen pieces: `components/Screen.tsx`, `components/parts.tsx`.
+- Screens in `src/app/`: `index` (Home; sends first-time players to `welcome`), `welcome`, `tutorial` (learning part, untimed), `tutorial-results`, `finding`, `reveal`, `round` (ranked, practice or tutorial match), `results`, `practice`, `ladder`, `leaderboard`, `profile`, `avatar`, `settings`, `report`, `update`. Dev tools live under `src/app/dev/` (hub at `/dev`, reached by long-pressing the version line in Settings in development builds).
+- Shared screen pieces: `components/Screen.tsx`, `components/parts.tsx`, `components/controls.tsx` (Toggle, Segmented, Dialog).
+- `src/features/settings/`: sound, music, haptics and reduce motion. Use `useReduceMotion()` from here, never Reanimated's hook, so the in-app setting counts. `src/features/toast/`: `useToast()`.
 - `src/feedback/feedback.ts`: the only place round events become haptics, and later sound.
 - `src/app/round.tsx` plays a round (`?mode=ranked&opponent=bolt&seed=123`). `src/app/dev/board.tsx` freezes the board screen in each mockup state (`?state=valid`), and `src/app/dev/results.tsx` shows Results with the sample match (`?mode=practice` too), for comparing with the PNGs; dev only.
 - `scripts/`: dev scripts, such as the avatar art generator.

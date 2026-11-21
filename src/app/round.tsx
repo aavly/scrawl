@@ -3,8 +3,11 @@
 // tutorial's results) takes over.
 
 import { router, useLocalSearchParams } from 'expo-router';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { BackHandler, Text } from 'react-native';
 
+import { Dialog } from '@/components/controls';
+import { StickerButton } from '@/components/StickerButton';
 import { setLastMatch } from '@/features/match/matchStore';
 import { useProfile } from '@/features/profile/ProfileProvider';
 import { recordMatch } from '@/features/profile/recordMatch';
@@ -12,6 +15,8 @@ import { RoundView } from '@/features/round/RoundView';
 import { useLocalRound } from '@/features/round/useLocalRound';
 import { isHousePlayerId, TUTORIAL_PIP_STYLE, type HousePlayerId } from '@/game/housePlayers';
 import { buildMatchResult, type MatchMode } from '@/game/results';
+import { useToast } from '@/features/toast/ToastProvider';
+import { useTheme } from '@/theme';
 
 /** A beat after the buzzer before Results, so the end isn't abrupt. */
 const END_PAUSE_MS = 1100;
@@ -26,6 +31,39 @@ export default function RoundScreen() {
   // The tutorial match uses a gentler Pip so a new player can win it.
   const r = useLocalRound(opponentId, seed, mode === 'tutorial' ? { style: TUTORIAL_PIP_STYLE } : {});
   const done = useRef(false);
+  const toast = useToast();
+  const { colors, type } = useTheme();
+  const [leaving, setLeaving] = useState(false);
+
+  // Android back opens the forfeit dialog; pressing back again closes it (DESIGN.md §12).
+  useEffect(() => {
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      if (done.current) return false;
+      setLeaving((open) => !open);
+      return true;
+    });
+    return () => sub.remove();
+  }, []);
+
+  const forfeit = () => {
+    setLeaving(false);
+    done.current = true;
+    if (mode === 'ranked') {
+      const result = buildMatchResult({
+        mode,
+        solved: r.solved,
+        yourWords: r.player.finds.map((f) => f.word),
+        theirWords: r.opponentFinds.map((f) => f.word),
+        yourRating: profile.rating,
+        theirRating: r.opponent.hiddenRating,
+        rankedPlayed: profile.rankedPlayed,
+        forfeit: true,
+      });
+      update((p) => recordMatch(p, result));
+      toast({ kind: 'info', title: 'You left the match', line: `${result.rating!.delta} rating` });
+    }
+    router.replace('/');
+  };
   const toResults = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => () => {
     if (toResults.current) clearTimeout(toResults.current);
@@ -64,6 +102,22 @@ export default function RoundScreen() {
       disabled={r.finished}
       onTraceChange={r.onTraceChange}
       onTraceEnd={r.onTraceEnd}
+      onLeave={r.finished ? undefined : () => setLeaving(true)}
+      overlay={
+        <Dialog
+          visible={leaving}
+          title="Leave the round?"
+          body={mode === 'ranked' ? 'Leaving counts as a loss and you lose rating.' : 'Your progress in this round is lost.'}
+          onRequestClose={() => setLeaving(false)}
+        >
+          <StickerButton onPress={() => setLeaving(false)} fill={colors.cobalt} radius={20} contentStyle={{ alignItems: 'center', minHeight: 58, justifyContent: 'center' }}>
+            <Text style={[type.cardTitle, { color: colors.paper, fontSize: 22, lineHeight: 26 }]}>Keep playing</Text>
+          </StickerButton>
+          <StickerButton onPress={forfeit} radius={18} contentStyle={{ alignItems: 'center', minHeight: 52, justifyContent: 'center' }}>
+            <Text style={[type.cardTitle, { color: colors.cardText }]}>{mode === 'ranked' ? 'Forfeit' : 'Leave'}</Text>
+          </StickerButton>
+        </Dialog>
+      }
     />
   );
 }

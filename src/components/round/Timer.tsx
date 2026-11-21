@@ -1,13 +1,14 @@
 import { useEffect } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import Animated, { cancelAnimation, useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
+import Animated, { cancelAnimation, useAnimatedStyle, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
 
 import { lineHeightFor, useTheme } from '@/theme';
+import { useReduceMotion } from '@/features/settings/SettingsProvider';
 
 /** Round timer (DESIGN.md §4.3): a circle with M:SS, Bubblegum with a pulsing ring in the last 10 s. */
 export function Timer({ msLeft, compact }: { msLeft: number; compact?: boolean }) {
   const { colors, fonts } = useTheme();
-  const reduced = useReducedMotion();
+  const reduced = useReduceMotion();
   const seconds = Math.ceil(msLeft / 1000);
   const hot = seconds <= 10;
   const size = compact ? 58 : 74;

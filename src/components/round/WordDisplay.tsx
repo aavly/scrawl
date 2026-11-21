@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withSequence, withTiming } from 'react-native-reanimated';
+import Animated, { useAnimatedStyle, useSharedValue, withSequence, withTiming } from 'react-native-reanimated';
 import Svg, { Circle, Polygon } from 'react-native-svg';
 
 import { Icon } from '@/components/icons';
@@ -9,6 +9,7 @@ import { wordTier } from '@/game/engine/scoring';
 import { lineHeightFor, useTheme } from '@/theme';
 
 import { Pop } from './Pop';
+import { useReduceMotion } from '@/features/settings/SettingsProvider';
 
 export type WordLook = 'empty' | 'tracing' | 'valid' | 'duplicate' | 'invalid';
 
@@ -28,7 +29,7 @@ const TIER_LABEL = { nice: 'NICE!', great: 'GREAT!', amazing: 'AMAZING!', legend
 /** The word above the board (DESIGN.md §4.5). Each state has an icon and a tag as well as a colour. */
 export function WordDisplay({ look, word, points, exclamation, resultKey, compact }: Props) {
   const { colors, fonts, radii } = useTheme();
-  const reduced = useReducedMotion();
+  const reduced = useReduceMotion();
   const height = compact ? 48 : 62;
 
   const shake = useSharedValue(0);

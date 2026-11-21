@@ -28,6 +28,8 @@ type Input = {
   /** A human's rating, or a house player's hidden rating. */
   theirRating: number;
   rankedPlayed: number;
+  /** The player left mid-round: always a loss, whatever the scores (DESIGN.md §11.5). */
+  forfeit?: boolean;
 };
 
 export function buildMatchResult(input: Input): MatchResult {
@@ -46,15 +48,17 @@ export function buildMatchResult(input: Input): MatchResult {
   const them = { words: list(theirs, yours), score: 0 };
   you.score = you.words.reduce((s, w) => s + w.points, 0);
   them.score = them.words.reduce((s, w) => s + w.points, 0);
-  const outcome = you.score > them.score ? 'win' : you.score < them.score ? 'loss' : 'tie';
+  const outcome = input.forfeit ? 'loss' : you.score > them.score ? 'win' : you.score < them.score ? 'loss' : 'tie';
 
   const rating =
     input.mode === 'ranked'
       ? ratingChange({
           playerRating: input.yourRating,
           opponentRating: input.theirRating,
-          playerScore: you.score,
-          opponentScore: them.score,
+          // A forfeit is rated as a loss; losses never use the margin, so these
+          // stand-in scores only set the result.
+          playerScore: input.forfeit ? 0 : you.score,
+          opponentScore: input.forfeit ? 1 : them.score,
           matchesPlayed: input.rankedPlayed,
         })
       : null;

@@ -2,7 +2,8 @@
 // summary with both word lists, the best words you missed, and Play again.
 
 import { router } from 'expo-router';
-import { StyleSheet, Text, View } from 'react-native';
+import { useEffect } from 'react';
+import { BackHandler, StyleSheet, Text, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
 import { Icon } from '@/components/icons';
@@ -23,6 +24,15 @@ export default function Results() {
   const match = lastMatch();
   const { colors, type } = useTheme();
   const { profile } = useProfile();
+
+  // Android back from Results goes Home (DESIGN.md §12).
+  useEffect(() => {
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      router.replace('/');
+      return true;
+    });
+    return () => sub.remove();
+  }, []);
 
   if (!match) {
     return (

@@ -2,8 +2,8 @@
 // state previews both render it.
 
 import { useEffect, type ReactNode } from 'react';
-import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
-import Animated, { cancelAnimation, useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
+import { Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import Animated, { cancelAnimation, useAnimatedStyle, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import type { AvatarId } from '@/components/avatar/Avatar';
@@ -19,6 +19,7 @@ import { StickerBox } from '@/components/StickerBox';
 import type { Board as BoardData } from '@/game/engine/board';
 import type { HousePlayer } from '@/game/housePlayers';
 import { lineHeightFor, useTheme } from '@/theme';
+import { useReduceMotion } from '@/features/settings/SettingsProvider';
 
 export type RoundViewProps = {
   board: BoardData;
@@ -38,6 +39,8 @@ export type RoundViewProps = {
   overlay?: ReactNode;
   /** Replaces the score cards and timer, e.g. Pip's coaching in the tutorial. */
   header?: ReactNode;
+  /** Shows a ✕ above the timer that asks to leave the round. */
+  onLeave?: () => void;
   /** Tutorial: the tile to point at next. */
   hintTile?: number | null;
 };
@@ -88,7 +91,21 @@ export function RoundView(p: RoundViewProps) {
         {p.header ?? (
           <View style={styles.header}>
             <ScoreCard side="you" avatar={p.me.avatar} name="YOU" score={p.me.score} footer={youFooter} compact={compact} />
-            <Timer msLeft={p.msLeft} compact={compact} />
+            <View style={styles.timerColumn}>
+              {/* Provisional placement until the design says where the ✕ goes (OPEN_QUESTIONS). */}
+              {p.onLeave && (
+                <Pressable
+                  onPress={p.onLeave}
+                  accessibilityRole="button"
+                  accessibilityLabel="Leave the round"
+                  hitSlop={8}
+                  style={[styles.leave, { backgroundColor: colors.card, borderColor: colors.line }]}
+                >
+                  <Icon name="x" size={14} color={colors.cardText} strokeWidth={3.5} />
+                </Pressable>
+              )}
+              <Timer msLeft={p.msLeft} compact={compact} />
+            </View>
             <ScoreCard
               side="opponent"
               avatar={p.opponent.player.id}
@@ -160,7 +177,7 @@ export function RoundView(p: RoundViewProps) {
 /** The 6px pulsing Bubblegum frame around the screen in the last 10 s (§13). */
 function Last10Frame() {
   const { colors } = useTheme();
-  const reduced = useReducedMotion();
+  const reduced = useReduceMotion();
   const pulse = useSharedValue(1);
   useEffect(() => {
     if (!reduced) pulse.value = withRepeat(withTiming(0.35, { duration: 500 }), -1, true);
@@ -174,6 +191,8 @@ const styles = StyleSheet.create({
   fill: { flex: 1 },
   center: { alignItems: 'center', justifyContent: 'center' },
   header: { flexDirection: 'row', gap: 8, alignItems: 'stretch' },
+  timerColumn: { justifyContent: 'center', alignItems: 'center' },
+  leave: { position: 'absolute', top: -14, width: 28, height: 28, borderRadius: 14, borderWidth: 2, alignItems: 'center', justifyContent: 'center', zIndex: 2 },
   split: { flex: 1, flexDirection: 'row', gap: 10 },
   yourSide: { flex: 3 },
   theirSide: { flex: 2 },

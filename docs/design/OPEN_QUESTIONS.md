@@ -39,14 +39,13 @@ Built differently from the mockup (engineering, 2026-11-02):
 - **Step 4 choices where the design is silent (engineering, 2026-11-03):**
   - **Finding search time:** shortened to 3 s in Stage 1, then the house player steps up. With no server there are no humans to find. Stage 2 restores the ~10 s search.
   - **Practice entry:** Practice goes through Reveal with the headline "PRACTICE MATCH" and a practice note, reusing the house-player Reveal layout.
-  - **Practice results:** the Results screen without the rating card, plus the caption "PRACTICE ROUNDS NEVER CHANGE YOUR RATING".
+  - **Practice results:** the Results screen without the rating card, plus the caption "PRACTICE NEVER CHANGES YOUR RATING".
   - **Results headlines:** a loss says "SO CLOSE" whoever the opponent is, and a tie says "DEAD HEAT!". The tutorial loss says "GOOD TRY!" on Butter.
   - **Report flag:** hidden on Results against house players, since there's nobody to report.
-  - **Tutorial coaching** before ONE is started: "Drag across touching letters. Start on the O and slide down to the N." After ONE: "Nice one! Longer words score way more. Find as many as you can before the time runs out."
   - **Best words you missed:** familiar words first, so suggestions teach rather than show obscure ENABLE words.
 
 - **User feedback on the tutorial and word list (2026-11-03), for DESIGN.md to catch up on:**
-  - **Tutorial in two parts.** Part 1: learn alone, no score cards or timer. Pip coaches three words in a speech bubble: ONE ("Start on the O. Slide down to N, then left to E."), TIDE ("Diagonals count too. Trace TIDE."), then any word ("Your turn. Find any word."), then "Nice! Now play me." with a Play Pip button. Part 2: Reveal ("YOUR FIRST MATCH") and a normal round against a gentle Pip, then Tutorial results. The Tutorial mockup's single-screen version is replaced.
+  - **Tutorial in two parts.** Part 1: learn alone, no score cards or timer. Pip coaches four steps in a speech bubble: ONE ("Start on the O. Slide down to N, then left to E."), TIDE ("Diagonals count too. Trace TIDE."), STRIDE ("Longer words score way more. Trace STRIDE."), then any word ("Your turn. Find any word."), then "Nice! Now play me." with a Play Pip button. Part 2: Reveal ("YOUR FIRST MATCH") and a normal round against a gentle Pip, then Tutorial results. The Tutorial mockup's single-screen version is replaced.
   - **Coach bubble.** It must look clearly different from the score cards. Engineering drew a cream speech bubble with a tail pointing at Pip and no hard shadow. It needs a design.
   - **Found words wrap** inside the spare space above the board instead of one scrolling row (§4.6), so players can see their progress. Newest first, count at the top right, fade at the bottom; the board still never moves.
   - **No Cast page.** Remove `Cast` and the "MEET THE HOUSE PLAYERS ›" link on Practice.
@@ -56,6 +55,16 @@ Built differently from the mockup (engineering, 2026-11-02):
   - **Opponent's words during the round:** blank badges in the opponent's colour (Bubblegum), right-aligned under a "BOLT · 8" label, beside your words under "YOU · 23". Replaces §4.6's single list. Engineering's badges are uniform 30px pills, so they don't hint at word length.
   - **Results order:** rating card first, then one card with both scores and both word lists side by side, one word per line with points, unique words on a Butter row with ★. Headers are just "12 WORDS". Replaces the separate scoreboard and the "first 8 words + n" chip card in §5.7.
   - **Tutorial results:** the "LONGER WORDS SCORE WAY MORE" table is removed. The solo tutorial teaches it with a STRIDE step instead (4 steps now: ONE, TIDE, STRIDE, any word).
+
+- **Step 5 choices where the design is silent or Stage 2 is needed (engineering, 2026-11-21):**
+  - **Leaving a round on iPhone:** no mockup shows the ✕ that opens the forfeit dialog. Provisionally a 28px ✕ circle above the timer. Android's back button opens the same dialog. Please place it.
+  - **After forfeiting:** a ranked forfeit records a loss, goes Home and shows a toast ("You left the match", "−12 rating"). Practice and tutorial leave without recording. The dialog's second button says "Leave" outside ranked.
+  - **Settings, Appearance:** three swatches (Phone, Butter, Night; the Phone swatch is half Butter, half Night), with one-line captions "Matches your phone", "Always light", "Always dark".
+  - **Hidden until sign-in exists (Stage 2):** the Profile "Keep your progress" card, the Settings Sign in button, Welcome's "I already have an account" link, and Tap-to-spell.
+  - **Delete progress** asks first: "Delete progress?" with Keep it / Delete.
+  - **Leaderboard:** sample players until the server exists, with your real rating pinned, rank shown as "#—", and the caption "SAMPLE PLAYERS · LIVE RANKINGS COME WITH ONLINE PLAY".
+  - **Ranks intro shortened** to "Every 100 points is a step. House players meet you at your level."
+  - **Update required** copy shortened to "Update to keep playing ranked."
 
 Small fix for next time:
 - §4.1b's table says a 360×592 Android phone gets 64px tiles, but the formula gives 72 (min(336, 520 − 160) = 336). Engineering follows the formula.

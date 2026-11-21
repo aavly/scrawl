@@ -39,7 +39,6 @@ The full web version (ranked on the web, desktop layout, web sign-in) is in iter
 **Exit:** no open decisions block Stage 1. Met on 2026-10-31. The unticked items above carry on alongside Stage 1, and must be done before the stage noted:
 - Final name, domain and individual-or-company choice: before developer account sign-up at the end of Stage 1.
 - Design follow-ups: v2.1 arrived on 2026-11-02 and resolved the board-fit, found-words and score-size issues. Nothing design-side blocks Stage 1.
-- Rating formula: confirm the proposal in [PRODUCT.md](PRODUCT.md#rating) before step 2 (game engine).
 - Monetization confirmation: before Stage 2.
 
 ## Stage 1: playable game
@@ -72,8 +71,8 @@ The focus is the actual gameplay and how it feels, including the social feel of 
    - [x] Practice (the house-player cast page was dropped: Practice is enough)
    - [x] Profile kept on the device (rating, record, best word, high score) until accounts arrive
 5. **Calm screens with sample data**
-   - [ ] Welcome, Home and the rank ladder, Leaderboard (including empty), Profile and the avatar picker, Settings (theme and accessibility toggles), Report, Update
-   - [ ] Toasts, the forfeit dialog and Android back behaviour
+   - [x] Welcome, Home and the rank ladder, Leaderboard (sample players, plus the empty state), Profile and the avatar picker, Settings (theme, sound, haptics, reduce motion), Report, Update
+   - [x] Toasts, the forfeit dialog and Android back behaviour
 6. **Cross-platform check**
    - [ ] Same game running on an iPhone, a mid-range Android phone and in mobile Safari (Expo Go is enough, no developer accounts needed)
 7. **Developer accounts, by the end of this stage** (Stage 2 needs them)

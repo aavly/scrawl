@@ -37,6 +37,13 @@ describe('buildMatchResult: modes', () => {
     expect(buildMatchResult({ ...base, mode: 'tutorial' }).rating).toBeNull();
   });
 
+  it('counts a forfeit as a loss even when ahead', () => {
+    const r = buildMatchResult({ ...base, mode: 'ranked', forfeit: true });
+    expect(r.you.score).toBeGreaterThan(r.them.score);
+    expect(r.outcome).toBe('loss');
+    expect(r.rating!.delta).toBeLessThan(0);
+  });
+
   it('reports a loss and a softened rating drop', () => {
     const r = buildMatchResult({ ...base, mode: 'ranked', yourWords: KAIJUMO_WORDS, theirWords: WORDFOX_WORDS });
     expect(r.outcome).toBe('loss');

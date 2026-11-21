@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 import Svg, { Circle, Path } from 'react-native-svg';
 
 import { tierById, type Tier, type TierFamily } from '@/game/tiers';
@@ -11,6 +11,8 @@ type Props = {
   tier: string | Tier;
   /** L on Home and Profile, M on Reveal and the ladder, S on score cards and leaderboard rows. */
   size?: Size;
+  /** e.g. { alignSelf: 'flex-start' } in a column that would otherwise stretch the chip. */
+  style?: StyleProp<ViewStyle>;
 };
 
 const SIZES = {
@@ -33,7 +35,7 @@ const GLYPHS: Record<TierFamily, string> = {
  * Rank pill. Family sets the colour and the glyph; dots in the glyph set the
  * division (one dot = II, two = I), so rank never relies on colour alone.
  */
-export function TierChip({ tier, size = 'm' }: Props) {
+export function TierChip({ tier, size = 'm', style }: Props) {
   const theme = useTheme();
   const t = typeof tier === 'string' ? tierById(tier) : tier;
   if (!t) return null;
@@ -53,6 +55,7 @@ export function TierChip({ tier, size = 'm' }: Props) {
           borderColor: theme.colors.line,
           backgroundColor: fill,
         },
+        style,
       ]}
     >
       <Svg width={16} height={16} viewBox="0 0 24 24">
@@ -82,5 +85,5 @@ export function TierChip({ tier, size = 'm' }: Props) {
 }
 
 const styles = StyleSheet.create({
-  chip: { flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', gap: 5, borderRadius: 99 },
+  chip: { flexDirection: 'row', alignItems: 'center', gap: 5, borderRadius: 99 },
 });

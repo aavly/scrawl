@@ -4,16 +4,17 @@
 import { router } from 'expo-router';
 import { useEffect, type ReactNode } from 'react';
 import { StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
-import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withSpring } from 'react-native-reanimated';
+import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
 import Svg, { Circle, Path, Rect } from 'react-native-svg';
 
 import { StickerButton } from '@/components/StickerButton';
 import { lineHeightFor, useTheme } from '@/theme';
+import { useReduceMotion } from '@/features/settings/SettingsProvider';
 
 /** A rotated headline sticker that slams in ("YOU WIN!", "BOLT STEPPED UP"). */
 export function Headline({ text, fill, size = 44 }: { text: string; fill: string; size?: number }) {
   const { colors, fonts } = useTheme();
-  const reduced = useReducedMotion();
+  const reduced = useReduceMotion();
   const scale = useSharedValue(reduced ? 1 : 1.6);
   useEffect(() => {
     if (!reduced) scale.value = withSpring(1, { damping: 11, stiffness: 220 });

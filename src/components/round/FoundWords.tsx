@@ -1,9 +1,10 @@
 import { useEffect, useRef, type ComponentRef } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
-import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withSequence, withTiming } from 'react-native-reanimated';
+import Animated, { useAnimatedStyle, useSharedValue, withSequence, withTiming } from 'react-native-reanimated';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
 import { lineHeightFor, useTheme } from '@/theme';
+import { useReduceMotion } from '@/features/settings/SettingsProvider';
 
 type Props = {
   /** Found words, newest first. */
@@ -128,7 +129,7 @@ function Chip({
   compact?: boolean;
 }) {
   const { colors, fonts } = useTheme();
-  const reduced = useReducedMotion();
+  const reduced = useReduceMotion();
   const wiggle = useSharedValue(0);
   useEffect(() => {
     if (wiggleKey !== undefined && !reduced) {
