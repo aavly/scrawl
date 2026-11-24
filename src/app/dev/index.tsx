@@ -17,7 +17,7 @@ import { useTheme, useThemeChoice, type ThemeChoiceValue } from '@/theme';
 
 const SIZES = [92, 52, 44, 34];
 const THEME_OPTIONS: { value: ThemeChoiceValue; label: string }[] = [
-  { value: 'system', label: 'Phone' },
+  { value: 'system', label: 'Unset' },
   { value: 'butter', label: 'Butter' },
   { value: 'night', label: 'Night' },
 ];

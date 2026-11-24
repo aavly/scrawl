@@ -38,11 +38,13 @@ export type Theme = {
   dotGrid: typeof dotGrid;
 };
 
-/** What the player picked in Settings. "system" follows the phone's light or dark mode. */
+/**
+ * What the player picked in Settings: Butter or Night (user, 2026-11-24).
+ * "system" only means "not picked yet": the app then starts in whichever
+ * matches the phone's light or dark mode (user, 2026-11-03).
+ */
 export type ThemeChoiceValue = 'system' | ThemeName;
 
-// New players follow their phone: Butter in light mode, Night in dark mode
-// (user decision, 2026-11-03). Settings can pin either theme.
 export const DEFAULT_THEME_CHOICE: ThemeChoiceValue = 'system';
 const STORAGE_KEY = 'settings.theme';
 

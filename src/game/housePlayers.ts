@@ -34,8 +34,9 @@ export type PlayStyle = {
 export const HOUSE_PLAYERS: readonly HousePlayer[] = [
   {
     id: 'pip', name: 'Pip', level: 1, label: 'EASY', band: { min: 0, max: 1399 }, hiddenRating: 1300,
-    // "Just discovered words": slow, short, everyday words.
-    style: { words: 6, wordsSpread: 1, vocabulary: [0.9, 0.15, 0, 0], lengthBias: 0.6, frontLoad: 0 },
+    // "Just discovered words": everyday words, mostly short. Raised on 2026-11-24
+    // (user: too easy) from a median of ~1,200 to ~1,800, still well below Dash.
+    style: { words: 8, wordsSpread: 1, vocabulary: [1, 0.25, 0.02, 0], lengthBias: 0.75, frontLoad: 0.2 },
     line: 'Learns the ropes with you', playsLike: 'Bronze',
   },
   {
@@ -66,8 +67,12 @@ export const HOUSE_PLAYERS: readonly HousePlayer[] = [
 
 const byId = new Map(HOUSE_PLAYERS.map((h) => [h.id, h]));
 
-/** Pip in the tutorial: gentler than in Practice, so a new player can win their first round. */
-export const TUTORIAL_PIP_STYLE: PlayStyle = { words: 4, wordsSpread: 1, vocabulary: [0.8, 0.1, 0, 0], lengthBias: 0.5, frontLoad: 0 };
+/**
+ * Pip in the tutorial match: gentler than in Practice so a first match is
+ * winnable, but not a walkover (raised on 2026-11-24 to about where Practice
+ * Pip used to be, median ~1,300).
+ */
+export const TUTORIAL_PIP_STYLE: PlayStyle = { words: 6, wordsSpread: 1, vocabulary: [0.95, 0.2, 0, 0], lengthBias: 0.65, frontLoad: 0.1 };
 
 export function housePlayer(id: HousePlayerId): HousePlayer {
   return byId.get(id)!;

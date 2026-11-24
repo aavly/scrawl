@@ -90,6 +90,7 @@ Worked examples for a 1,642 player:
 
 **Bots**
 - **A recurring cast.** Bots are a small fixed roster of characters with their own names, illustrated avatars and difficulty, so players get to know them. Being matched with one should feel normal, not like a consolation ("oh, that's just Steve").
+- **Difficulty** (median score on generated boards, 2026-11-24): Pip ~1,900, Dash ~2,400, Bolt ~4,100, Nova ~7,900, Titan ~10,700. The tutorial match uses a gentler Pip at ~1,300.
 - **One cast everywhere.** The same characters appear in the tutorial, in Practice (where the player picks one) and as the ranked fallback. The current roster from the design is Pip (easy), Dash (casual), Bolt (skilled), Nova (hard) and Titan (brutal).
 - **Each covers a rating band.** In ranked, the player meets the character whose band contains their rating, with some variation in strength within the band. More characters can join as the tier ladder grows.
 - **They never appear on leaderboards.**

@@ -32,7 +32,9 @@ Built differently from the mockup (engineering, 2026-11-02):
   - Tracing one or two letters and letting go does nothing: no "not a word" feedback, since a short trace is usually an accidental touch.
   - Sliding back onto the previous tile undoes the last letter.
 
-- **Theme: the user reversed the v2.1 default (2026-11-03).** The theme now follows the phone's light or dark mode by default, and Settings can pin Butter or Night. The §3.5 Appearance group shows only Butter and Night swatches, so it needs a third option, such as "Match phone", which is selected by default. Meanwhile the specimen page has a plain three-way picker: Phone, Butter, Night.
+- **Theme (user, 2026-11-03 and 2026-11-24).** Appearance keeps the v2.1 design: Butter and Night only, no third option. The one change from v2.1: before a player picks, the app starts in whichever matches the phone's light or dark mode, rather than always Butter.
+
+- **More player avatars, including animals (user, 2026-11-24).** Expand the player set with more characters, including animals, in a playful Overcooked-inspired style (inspired by, never copying, Overcooked's characters). This conflicts with v2.0's rule that players are people so they never read as house players. Needs a new way to keep the two families apart (see the design prompt).
 
 - **Mild-word reactions (user, 2026-11-03).** A valid mild word (ASS, DAMN …) shows a random cheeky exclamation ("CHEEKY!", "NAUGHTY!", "HEY, WATCH IT!") in place of the word-tier label. Engineering reused the starburst sticker in Bubblegum. It needs a design: the sticker look, and whether it gets its own sound and animation.
 
@@ -59,7 +61,6 @@ Built differently from the mockup (engineering, 2026-11-02):
 - **Step 5 choices where the design is silent or Stage 2 is needed (engineering, 2026-11-21):**
   - **Leaving a round on iPhone:** no mockup shows the ✕ that opens the forfeit dialog. Provisionally a 28px ✕ circle above the timer. Android's back button opens the same dialog. Please place it.
   - **After forfeiting:** a ranked forfeit records a loss, goes Home and shows a toast ("You left the match", "−12 rating"). Practice and tutorial leave without recording. The dialog's second button says "Leave" outside ranked.
-  - **Settings, Appearance:** three swatches (Phone, Butter, Night; the Phone swatch is half Butter, half Night), with one-line captions "Matches your phone", "Always light", "Always dark".
   - **Hidden until sign-in exists (Stage 2):** the Profile "Keep your progress" card, the Settings Sign in button, Welcome's "I already have an account" link, and Tap-to-spell.
   - **Delete progress** asks first: "Delete progress?" with Keep it / Delete.
   - **Leaderboard:** sample players until the server exists, with your real rating pinned, rank shown as "#—", and the caption "SAMPLE PLAYERS · LIVE RANKINGS COME WITH ONLINE PLAY".

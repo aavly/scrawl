@@ -1,6 +1,6 @@
-// Settings (DESIGN.md §5.11). Appearance has a third "Phone" option because the
-// theme follows the phone by default (user, 2026-11-03). Tap-to-spell and
-// sign-in arrive in Stage 2.
+// Settings (DESIGN.md §5.11). Appearance is Butter or Night only (user,
+// 2026-11-24). Until the player picks one, the app starts in whichever matches
+// the phone. Tap-to-spell and sign-in arrive in Stage 2.
 
 import Constants from 'expo-constants';
 import { router } from 'expo-router';
@@ -18,17 +18,19 @@ import { NEW_PROFILE, useProfile } from '@/features/profile/ProfileProvider';
 import { useSettings } from '@/features/settings/SettingsProvider';
 import { useToast } from '@/features/toast/ToastProvider';
 import { butter, night } from '@/theme/tokens';
-import { lineHeightFor, useTheme, useThemeChoice, type ThemeChoiceValue } from '@/theme';
+import { lineHeightFor, useTheme, useThemeChoice, type ThemeName } from '@/theme';
 
-const APPEARANCE: { value: ThemeChoiceValue; label: string; line: string }[] = [
-  { value: 'system', label: 'Phone', line: 'Matches your phone' },
-  { value: 'butter', label: 'Butter', line: 'Always light' },
-  { value: 'night', label: 'Night', line: 'Always dark' },
+// Captions from DESIGN.md v2.1 §5.11.
+const APPEARANCE: { value: ThemeName; label: string; line: string }[] = [
+  { value: 'butter', label: 'Butter', line: 'The default look' },
+  { value: 'night', label: 'Night', line: 'Easier on the eyes' },
 ];
 
 export default function Settings() {
   const { colors, type } = useTheme();
-  const { choice, setChoice } = useThemeChoice();
+  // `theme` is what's showing, so the matching swatch is selected even before
+  // the player has picked one.
+  const { theme: showing, setChoice } = useThemeChoice();
   const { settings, set } = useSettings();
   const { update } = useProfile();
   const toast = useToast();
@@ -54,14 +56,14 @@ export default function Settings() {
               key={o.value}
               onPress={() => setChoice(o.value)}
               accessibilityRole="radio"
-              accessibilityState={{ checked: choice === o.value }}
+              accessibilityState={{ checked: showing === o.value }}
               accessibilityLabel={`${o.label}, ${o.line}`}
               style={styles.swatchOption}
             >
-              <Swatch kind={o.value} selected={choice === o.value} />
+              <Swatch kind={o.value} selected={showing === o.value} />
               <View style={styles.swatchLabel}>
                 <Text style={[type.cardTitle, { color: colors.cardText, fontSize: 17 }]}>{o.label}</Text>
-                {choice === o.value && (
+                {showing === o.value && (
                   <View style={[styles.tick, { backgroundColor: colors.cobalt }]}>
                     <Icon name="check" size={12} color={colors.paper} strokeWidth={4} />
                   </View>
@@ -149,8 +151,8 @@ function ToggleRow({ label, value, onChange, divider }: { label: string; value: 
   );
 }
 
-/** A mini preview of a theme: background and dots, a white letter tile, a Bubblegum tile and a Cobalt disc. "Phone" shows both halves. */
-function Swatch({ kind, selected }: { kind: ThemeChoiceValue; selected: boolean }) {
+/** A mini preview of a theme: background and dots, a white letter tile, a Bubblegum tile and a Cobalt disc. */
+function Swatch({ kind, selected }: { kind: ThemeName; selected: boolean }) {
   const { colors, fonts } = useTheme();
   const bg = kind === 'night' ? night.bg : butter.bg;
   return (
@@ -162,7 +164,6 @@ function Swatch({ kind, selected }: { kind: ThemeChoiceValue; selected: boolean 
               <Circle cx={5} cy={5} r={1.2} fill={kind === 'night' ? night.dot : butter.dot} />
             </Pattern>
           </Defs>
-          {kind === 'system' && <Rect x="50%" width="50%" height="100%" fill={night.bg} />}
           <Rect width="100%" height="100%" fill={`url(#sw-${kind})`} />
         </Svg>
         <View style={[styles.miniTile, { backgroundColor: colors.paper, borderColor: colors.ink }]}>
