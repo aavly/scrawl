@@ -33,6 +33,7 @@ Add new decisions at the bottom of the relevant table, with the date and who mad
 | 2026-11-03 | ~~The theme follows the phone's light or dark mode by default; Settings can pin Butter or Night, or go back to following the phone~~ Partly superseded on 2026-11-24 | User |
 | 2026-11-24 | Appearance offers only Butter and Night (no "match phone" option). Until a player picks one, the app starts in whichever matches the phone (Claude's reading of the 2026-11-03 and 2026-11-24 decisions together) | User |
 | 2026-11-24 | Player avatars include more characters, including animals, in a playful Overcooked-inspired style (inspired by, never copying, Overcooked's characters) | User |
+| 2026-11-26 | The match-up screen (Reveal, including the tutorial match) animates the players in first: headline, your card from the left, the opponent's from the right, VS, the note. The 3-2-1 countdown appears only after a pause (~2.5 s) so the match-up registers | User |
 | 2026-11-24 | Pip plays harder: more competitive than before, still clearly easier than Dash. Tuned to a median of ~1,900 (was ~1,200; Dash ~2,400). The tutorial match's Pip rises to ~1,300 | User |
 | 2026-11-11 | During a match, the opponent's found words show as blank badges in the opponent's colour, so you see how many they have but not which. Your words sit on the left, theirs on the right | User |
 | 2026-11-11 | Match summary order: rank result first, then one card with both players' points and both word lists side by side, one word per line. Word-list headers show the count only, no username | User |

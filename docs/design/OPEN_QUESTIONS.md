@@ -67,5 +67,7 @@ Built differently from the mockup (engineering, 2026-11-02):
   - **Ranks intro shortened** to "Every 100 points is a step. House players meet you at your level."
   - **Update required** copy shortened to "Update to keep playing ranked."
 
+- **Reveal sequence (user, 2026-11-26).** Players animate in first: the headline slams in, your card slides from the left (0.3 s), the opponent's from the right (0.65 s), VS pops (1 s), the note rises (1.25 s). The countdown appears at 3.8 s and counts 3-2-1, each number popping in. With reduce motion everything fades in on the same schedule. Please confirm or refine the motion.
+
 Small fix for next time:
 - §4.1b's table says a 360×592 Android phone gets 64px tiles, but the formula gives 72 (min(336, 520 − 160) = 336). Engineering follows the formula.
